@@ -1,1 +1,87 @@
 @import "tailwindcss";
+@layer base {
+  html {
+    @apply bg-white text-slate-900 antialiased;
+  }
+  body {
+    @apply bg-white text-slate-900 antialiased;
+  }
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-semibold text-slate-900;
+  }
+  p {
+    @apply text-slate-700;
+  }
+  code {
+    @apply font-mono bg-slate-100 rounded px-1 py-0.5 text-sm;
+  }
+  pre {
+    @apply bg-slate-800 text-slate-100 rounded p-4 overflow-x-auto;
+  }
+  blockquote {
+    @apply border-l-4 border-slate-300 pl-4 italic text-slate-600;
+  }
+  input,
+  textarea {
+    @apply rounded-sm bg-white border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500;
+  }
+  input[type="checkbox"],
+  input[type="radio"] {
+    @apply appearance-none p-0 inline-block align-middle bg-white border-gray-500 border border-solid select-none flex-shrink-0 h-4 w-4 shadow-none;
+  }
+  select {
+    @apply rounded-sm bg-white border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500;
+  }
+  input[type="checkbox"] {
+    @apply rounded border-slate-300 text-sky-600 focus:ring-sky-500 focus:ring-2 focus:outline-none;
+  }
+  input[type="checkbox"]:checked {
+    @apply bg-sky-600 border-sky-600;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 16 16' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' xmlns='http://www.w3.org/2000/svg'%3E%3Cpolyline points='4 8 7 11 12 5'/%3E%3C/svg%3E");
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: 1em 1em;
+  }
+  input[type="radio"] {
+    @apply border-slate-300 text-sky-600 focus:ring-sky-500 focus:ring-2 focus:outline-none;
+  }
+  input[type="file"] {
+    @apply block w-full text-sm text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded file:border-0 file:text-sm file:font-semibold file:bg-sky-50 file:text-sky-700 hover:file:bg-sky-100;
+  }
+}
+@layer components {
+  .btn {
+    @apply inline-block bg-sky-500 text-white font-medium py-2 px-4 rounded hover:bg-sky-600;
+  }
+  .btn-secondary {
+    @apply inline-block bg-slate-200 text-slate-900 font-medium py-2 px-4 rounded hover:bg-slate-300;
+  }
+  .card {
+    @apply bg-white shadow rounded p-4;
+  }
+  .card-header {
+    @apply font-semibold text-lg mb-2;
+  }
+  .card-body {
+    @apply text-slate-700;
+  }
+  .card-footer {
+    @apply mt-4 text-sm text-slate-500;
+  }
+}
+@layer utilities {
+  .text-shadow {
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+  }
+  .bg-gradient {
+    background: linear-gradient(90deg, #3b82f6 0%, #06b6d4 100%);
+  }
+  .border-gradient {
+    border-image: linear-gradient(90deg, #3b82f6 0%, #06b6d4 100%) 1;
+  }
+}

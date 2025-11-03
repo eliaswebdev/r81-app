@@ -1,5 +1,10 @@
 Rails.application.routes.draw do
-  
+  resources :products
+  resources :posts
+  resource :session, path: :login, path_names: { new: "" }
+  resource :registration, path_names: { new: "" }, only: %i[new create]
+  resources :passwords, param: :token, path_names: { index: "", new: "recover" }
+
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
   # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.

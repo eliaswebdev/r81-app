@@ -29,9 +29,15 @@
       <nav class="bg-gray-800 p-4">
         <div class="container mx-auto flex justify-between items-center">
           <%= link_to 'R81 App', root_path, class: "text-white text-lg font-semibold" %>
-          <div>
+          <div class="flex flex-row">
             <%= link_to 'Home', root_path, class: "text-gray-300 hover:text-white mx-2" %>
             <%= link_to 'About', root_path, class: "text-gray-300 hover:text-white mx-2" %>
+            <% if authenticated? %>
+              <%= button_to "Sign Out", session_path, method: :delete, class: "text-gray-300 hover:text-white mx-2 cursor-pointer" %>
+            <% else %>
+              <%= link_to "Sign In", new_session_path, class: "text-gray-300 hover:text-white mx-2" %>
+              <%= link_to "Sign Up", new_registration_path, class: "text-gray-300 hover:text-white mx-2" %>
+            <% end %>
           </div>
         </div>
       </nav>

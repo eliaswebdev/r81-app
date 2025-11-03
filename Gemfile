@@ -20,7 +20,7 @@ gem "cssbundling-rails"
 gem "jbuilder"
 
 # Use Active Model has_secure_password [https://guides.rubyonrails.org/active_model_basics.html#securepassword]
-# gem "bcrypt", "~> 3.1.7"
+gem "bcrypt", "~> 3.1.7"
 
 # Windows does not include zoneinfo files, so bundle the tzinfo-data gem
 gem "tzinfo-data", platforms: %i[ windows jruby ]
@@ -59,6 +59,23 @@ end
 group :development do
   # Use console on exceptions pages [https://github.com/rails/web-console]
   gem "web-console"
+
+  ## CUSTOM ADDITIONS BELOW ##
+  # https://github.com/htmlbeautifier/htmlbeautifier
+  gem "htmlbeautifier", "~> 1.4"
+
+  # Annotate models, routes, fixtures, and others based on the database schema
+  gem "annotaterb", "~> 4.14"
+
+  # Generates a diagram of your Rails application's models.
+  # https://github.com/voormedia/rails-erd
+  gem "rails-erd", "~> 1.7"
+
+  # Live reload for Hotwire [https://github.com/hotwired/hotwire-livereload]
+  gem "hotwire-livereload", "~> 2.0"
+
+  # Lint ERB templates [https://github.com/Shopify/erb-lint]
+  gem "erb_lint", "~> 0.9.0"
 end
 
 group :test do
@@ -66,3 +83,5 @@ group :test do
   gem "capybara"
   gem "selenium-webdriver"
 end
+
+gem "tailwindcss-rails", "~> 4.4"
