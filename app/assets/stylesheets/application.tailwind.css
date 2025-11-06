@@ -3,9 +3,15 @@
 @layer base {
   html {
     @apply bg-white text-slate-900 antialiased;
+    transition:
+      background-color 0.4s,
+      color 0.4s;
   }
   body {
     @apply bg-white text-slate-900 antialiased;
+    transition:
+      background-color 0.4s,
+      color 0.4s;
   }
   h1,
   h2,
@@ -14,6 +20,9 @@
   h5,
   h6 {
     @apply font-semibold text-slate-900;
+  }
+  h1 {
+    @apply font-bold text-4xl dark:text-white;
   }
   p {
     @apply text-slate-900;
@@ -27,9 +36,11 @@
   blockquote {
     @apply border-l-4 border-slate-300 pl-4 italic text-slate-600;
   }
+
   input,
   textarea {
     @apply rounded-sm bg-white border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500;
+    @apply dark:bg-gray-800 dark:text-gray-100 dark:border-gray-700 dark:placeholder-gray-400;
   }
   input[type="checkbox"],
   input[type="radio"] {
@@ -37,9 +48,11 @@
   }
   select {
     @apply rounded-sm bg-white border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500;
+    @apply dark:bg-gray-800 dark:text-gray-100 dark:border-gray-700 dark:placeholder-gray-400;
   }
   input[type="checkbox"] {
     @apply rounded border-slate-300 text-sky-600 focus:ring-sky-500 focus:ring-2 focus:outline-none;
+    @apply dark:bg-gray-800 dark:border-gray-700 dark:text-sky-400;
   }
   input[type="checkbox"]:checked {
     @apply bg-sky-600 border-sky-600;
@@ -50,6 +63,7 @@
   }
   input[type="radio"] {
     @apply border-slate-300 text-sky-600 focus:ring-sky-500 focus:ring-2 focus:outline-none;
+    @apply dark:bg-gray-800 dark:border-gray-700 dark:text-sky-400;
   }
   input[type="file"] {
     @apply block w-full text-sm text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded file:border-0 file:text-sm file:font-semibold file:bg-sky-50 file:text-sky-700 hover:file:bg-sky-100;
@@ -57,7 +71,7 @@
 }
 @layer components {
   .btn {
-    @apply inline-block bg-sky-500 text-white font-medium py-2 px-4 rounded hover:bg-sky-600 dark:bg-gray-800 dark:text-white;
+    @apply inline-block bg-sky-500 text-white font-medium py-2 px-4 rounded hover:bg-sky-600 dark:bg-gray-800 dark:text-white border-0;
   }
   .btn-secondary {
     @apply inline-block bg-slate-200 text-slate-900 font-medium py-2 px-4 rounded hover:bg-slate-300;

@@ -1,33 +1,24 @@
 <%= form_with(model: post, class: "contents") do |form| %>
-  <% if post.errors.any? %>
-    <div id="error_explanation" class="bg-red-50 text-red-500 px-3 py-2 font-medium rounded-md mt-3">
-      <h2><%= pluralize(post.errors.count, "error") %> prohibited this post from being saved:</h2>
-      <ul class="list-disc ml-6">
-        <% post.errors.each do |error| %>
-          <li><%= error.full_message %></li>
-        <% end %>
-      </ul>
-    </div>
-  <% end %>
+  <%= validation_errors(post) %>
   <div class="my-5">
     <%= form.label :title %>
-    <%= form.text_field :title, class: "form-input w-full mt-2" %>
+    <%= form.text_field :title, class: "w-full mt-2" %>
   </div>
   <div class="my-5">
     <%= form.label :content %>
-    <%= form.text_area :content, rows: 4, class: "form-textarea w-full mt-2" %>
+    <%= form.text_area :content, rows: 4, class: "w-full mt-2" %>
   </div>
   <div class="my-5">
     <%= form.label :status %>
-    <%= form.number_field :status, class: "form-input w-full mt-2" %>
+    <%= form.number_field :status, class: "w-full mt-2" %>
   </div>
   <div class="my-5 flex items-center gap-2">
     <%= form.label :active %>
-    <%= form.check_box :active, class: "form-checkbox h-5 w-5" %>
+    <%= form.check_box :active, class: "h-5 w-5" %>
   </div>
   <div class="my-5">
     <%= form.label :published_at %>
-    <%= form.datetime_field :published_at, class: "form-input w-full mt-2" %>
+    <%= form.datetime_field :published_at, class: "w-full mt-2" %>
   </div>
   <div class="inline">
     <%= form.submit class: "btn w-full sm:w-auto" %>
