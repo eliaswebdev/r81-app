@@ -1,0 +1,44 @@
+<header>
+  <nav class="bg-gray-900 p-4 dark:shadow-lg dark:border-b dark:border-gray-700">
+    <div class="container mx-auto flex justify-between items-center">
+      <%= link_to 'R81 App', root_path, class: "text-white text-lg font-semibold" %>
+      <div class="flex flex-row">
+        <%= link_to 'Home', root_path, class: "text-gray-300 hover:text-white mx-2" %>
+        <%= link_to 'About', root_path, class: "text-gray-300 hover:text-white mx-2" %>
+        <%= link_to 'Posts', posts_path, class: "text-gray-300 hover:text-white mx-2" %>
+        <!-- Theme switcher -->
+        <div class="mx-2" data-controller="theme">
+          <button type="button" data-action="click->theme#toggle" aria-label="Toggle theme" class="text-gray-300 hover:text-white focus:outline-none cursor-pointer">
+            <!-- Sun (light) icon -->
+            <svg data-theme-target="sun" xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v2m0 14v2m9-9h-2M5 12H3m15.36 6.36l-1.42-1.42M7.05 6.05L5.63 4.63m12.02 0l-1.42 1.42M7.05 17.95l-1.42 1.42M12 8a4 4 0 100 8 4 4 0 000-8z" />
+            </svg>
+            <!-- Moon (dark) icon -->
+            <svg data-theme-target="moon" xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
+            </svg>
+          </button>
+        </div>
+        <% if authenticated? %>
+          <%= button_to "Sign Out", session_path, method: :delete, class: "text-gray-300 hover:text-white mx-2 cursor-pointer" %>
+        <% else %>
+          <%= link_to "Sign In", new_session_path, class: "text-gray-300 hover:text-white mx-2" %>
+          <%= link_to "Sign Up", new_registration_path, class: "text-gray-300 hover:text-white mx-2" %>
+        <% end %>
+      </div>
+    </div>
+  </nav>
+</header>
+<%# Small inline script to set initial theme class before CSS loads to avoid FOUC %>
+<% content_for :head do %>
+  <script>
+    (function(){
+      try {
+        var t = localStorage.getItem('theme');
+        if (t === 'dark' || (!t && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.classList.add('dark');
+        }
+      } catch(e) {}
+    })();
+  </script>
+<% end %>

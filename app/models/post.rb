@@ -12,4 +12,7 @@
 #  updated_at   :datetime         not null
 #
 class Post < ApplicationRecord
+  validates :title, presence: true
+  validates :content, presence: true
+  validates :status, presence: true
 end

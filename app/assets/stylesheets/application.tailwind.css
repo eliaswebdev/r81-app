@@ -1,58 +1,11 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 @layer base {
   html {
     @apply bg-white text-slate-900 antialiased;
   }
   body {
     @apply bg-white text-slate-900 antialiased;
-  }
-  /* Dark mode override when .dark is present on an ancestor (e.g. <html>) */
-  html.dark body {
-    @apply bg-gray-900 text-gray-100;
-  }
-  html.dark h1,
-  html.dark h2,
-  html.dark h3,
-  html.dark h4,
-  html.dark h5,
-  html.dark h6 {
-    @apply text-gray-100;
-  }
-  html.dark p {
-    @apply text-gray-300;
-  }
-  html.dark code {
-    @apply bg-gray-800 text-gray-100;
-  }
-  html.dark pre {
-    @apply bg-gray-950 text-gray-100;
-  }
-  html.dark blockquote {
-    @apply border-gray-700 text-gray-400;
-  }
-  html.dark input,
-  html.dark textarea,
-  html.dark select {
-    @apply bg-gray-800 text-gray-100 border-gray-700 placeholder-gray-400;
-  }
-  html.dark input[type="checkbox"],
-  html.dark input[type="radio"] {
-    @apply bg-gray-800 border-gray-700 text-sky-400;
-  }
-  html.dark input[type="checkbox"]:checked {
-    @apply bg-sky-700 border-sky-700;
-  }
-  html.dark .btn {
-    @apply bg-sky-700 hover:bg-sky-800 text-gray-100;
-  }
-  html.dark .btn-secondary {
-    @apply bg-gray-800 text-gray-100 hover:bg-gray-700;
-  }
-  html.dark .card {
-    @apply bg-gray-800 text-gray-100;
-  }
-  html.dark .card-footer {
-    @apply text-gray-400;
   }
   h1,
   h2,
@@ -63,13 +16,13 @@
     @apply font-semibold text-slate-900;
   }
   p {
-    @apply text-slate-700;
+    @apply text-slate-900;
   }
   code {
     @apply font-mono bg-slate-100 rounded px-1 py-0.5 text-sm;
   }
   pre {
-    @apply bg-slate-800 text-slate-100 rounded p-4 overflow-x-auto;
+    @apply bg-slate-900 text-slate-100 rounded p-4 overflow-x-auto;
   }
   blockquote {
     @apply border-l-4 border-slate-300 pl-4 italic text-slate-600;
@@ -104,7 +57,7 @@
 }
 @layer components {
   .btn {
-    @apply inline-block bg-sky-500 text-white font-medium py-2 px-4 rounded hover:bg-sky-600;
+    @apply inline-block bg-sky-500 text-white font-medium py-2 px-4 rounded hover:bg-sky-600 dark:bg-gray-800 dark:text-white;
   }
   .btn-secondary {
     @apply inline-block bg-slate-200 text-slate-900 font-medium py-2 px-4 rounded hover:bg-slate-300;
@@ -116,10 +69,30 @@
     @apply font-semibold text-lg mb-2;
   }
   .card-body {
-    @apply text-slate-700;
+    @apply text-slate-900;
   }
   .card-footer {
     @apply mt-4 text-sm text-slate-500;
+  }
+
+  /* Dark theme for form components */
+  html.dark .form-input,
+  html.dark .form-select,
+  html.dark .form-textarea {
+    @apply bg-gray-800 text-gray-100 border-gray-700 placeholder-gray-400;
+  }
+  html.dark .form-checkbox,
+  html.dark .form-radio {
+    @apply bg-gray-800 border-gray-700 text-sky-400;
+  }
+  html.dark .form-checkbox:checked {
+    @apply bg-sky-700 border-sky-700;
+  }
+  html.dark .form-label {
+    @apply text-gray-300;
+  }
+  html.dark .form-helper {
+    @apply text-gray-400;
   }
 }
 @layer utilities {

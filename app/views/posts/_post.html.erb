@@ -1,22 +1,22 @@
 <div id="<%= dom_id post %>" class="w-full sm:w-auto my-5 space-y-5">
   <div>
-    <strong class="block font-medium mb-1">Title:</strong>
+    <strong class="block font-medium mb-1 dark:text-white">Title:</strong>
     <%= post.title %>
   </div>
   <div>
-    <strong class="block font-medium mb-1">Content:</strong>
+    <strong class="block font-medium mb-1 dark:text-white">Content:</strong>
     <%= post.content %>
   </div>
   <div>
-    <strong class="block font-medium mb-1">Status:</strong>
+    <strong class="block font-medium mb-1 dark:text-white">Status:</strong>
     <%= post.status %>
   </div>
   <div>
-    <strong class="block font-medium mb-1">Active:</strong>
+    <strong class="block font-medium mb-1 dark:text-white">Active:</strong>
     <%= post.active? ? "Yes" : "No" %>
   </div>
   <div>
-    <strong class="block font-medium mb-1">Published at:</strong>
+    <strong class="block font-medium mb-1 dark:text-white">Published at:</strong>
     <%= post.published_at %>
   </div>
 </div>
